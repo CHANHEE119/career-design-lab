@@ -45,6 +45,15 @@ document.querySelectorAll('.nav__links a').forEach(a => {
 const form = document.getElementById('contact-form');
 const formSuccess = document.getElementById('form-success');
 
+// 상세페이지에서 넘어온 경우(?service=...) 관심 서비스 자동 선택
+if (form) {
+  const preset = new URLSearchParams(location.search).get('service');
+  const select = form.querySelector('#service');
+  if (preset && select && select.querySelector(`option[value="${CSS.escape(preset)}"]`)) {
+    select.value = preset;
+  }
+}
+
 if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

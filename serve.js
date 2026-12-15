@@ -16,7 +16,9 @@ const mimeTypes = {
 };
 
 http.createServer((req, res) => {
-  let filePath = path.join(ROOT, req.url === '/' ? 'index.html' : req.url);
+  const urlPath = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+  let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+  if (!filePath.startsWith(ROOT)) { res.writeHead(403); res.end('Forbidden'); return; }
   const ext = path.extname(filePath);
   const contentType = mimeTypes[ext] || 'text/plain';
 
